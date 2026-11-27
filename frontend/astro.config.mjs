@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
-import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   integrations: [
@@ -8,7 +7,7 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
   ],
-  output: 'server',
-  adapter: cloudflare(),
-  site: 'https://shaby-and-andy-wedding.pages.dev',
+  output: 'static',
+  site: 'https://andyechc.is-a.dev',
+  base: '/wedding',
 });

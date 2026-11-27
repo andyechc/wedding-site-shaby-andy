@@ -1,10 +1,12 @@
 ---
 import '../styles/base.css';
-const site = 'https://shaby-and-andy-wedding.pages.dev';
-const path = Astro.url.pathname;
+const site = 'https://andyechc.is-a.dev';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rawPath = Astro.url.pathname;
+const path = rawPath.startsWith(base) ? rawPath.slice(base.length) || '/' : rawPath;
 const isHome = path === '/' || path === '';
 const isGallery = path.startsWith('/gallery');
-const ogImage = `${site}/og-image.png`;
+const ogImage = `${site}${base}/og-image.png`;
 const pageTitle = isHome ? 'Shabelly & Jose A.' : isGallery ? 'Gallery — Shabelly & Jose A.' : 'Shabelly & Jose A.';
 const description = 'April 25, 2026 — Thank you for celebrating with us';
 ---
@@ -16,11 +18,11 @@ const description = 'April 25, 2026 — Thank you for celebrating with us';
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FAF8F5" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{pageTitle}</title>
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={site + path} />
+    <meta property="og:url" content={`${site}${base}${path}`} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
@@ -35,10 +37,10 @@ const description = 'April 25, 2026 — Thank you for celebrating with us';
   <body>
     <nav id="main-nav" class="nav-base fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: 1rem;">
       <div class="flex items-center justify-between mx-auto" style="max-width: 1000px; padding-left: 1.5rem; padding-right: 1.5rem;">
-        <a href="/" class="font-script text-xl gold-text leading-none">S & A</a>
+        <a href={`${base}/`} class="font-script text-xl gold-text leading-none">S & A</a>
         <div class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-sans tracking-widest uppercase">
-          <a href="/" class="nav-link" class:list={{ 'nav-link-active': isHome }}>Home</a>
-          <a href="/gallery" class="nav-link" class:list={{ 'nav-link-active': isGallery }}>Gallery</a>
+          <a href={`${base}/`} class="nav-link" class:list={{ 'nav-link-active': isHome }}>Home</a>
+          <a href={`${base}/gallery`} class="nav-link" class:list={{ 'nav-link-active': isGallery }}>Gallery</a>
         </div>
       </div>
     </nav>

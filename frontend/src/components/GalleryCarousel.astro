@@ -1,6 +1,7 @@
 ---
 const { photoIds } = Astro.props;
 const carouselPhotos = photoIds.slice(0, 5);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section class="py-16 md:py-24 px-6 bg-[#FAF8F5]" data-animate="fade-up">
@@ -46,7 +47,7 @@ const carouselPhotos = photoIds.slice(0, 5);
     </div>
 
     <a
-      href="/gallery"
+      href={`${base}/gallery`}
       class="inline-block mt-10 font-sans text-xs tracking-[0.25em] uppercase text-gold hover:text-gold-dark transition-colors duration-300 border border-gold/30 hover:border-gold px-8 py-3 rounded-sm"
     >
       View All Photos →
